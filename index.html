@@ -100,6 +100,16 @@
                 src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1100&q=85"
                 alt="Freshly brewed coffee"
             >
+            <button class="hero-arrow hero-arrow-prev" type="button" id="hero-prev" aria-label="Previous photo">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+            </button>
+            <button class="hero-arrow hero-arrow-next" type="button" id="hero-next" aria-label="Next photo">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M9 18l6-6-6-6"/>
+                </svg>
+            </button>
         </div>
 
         <div class="stamp">
@@ -215,7 +225,7 @@
     <div class="story-visual reveal">
 
         <img
-            src="images/story/story1.jpg"
+            src="images/story/story2.jpg"
             alt="Cozy coffee shop interior"
         >
 
@@ -311,6 +321,8 @@
     <div class="branch-list" id="branch-list">
         <noscript><p class="empty">Turn on JavaScript to see our branches.</p></noscript>
     </div>
+    <button class="btn btn-outline btn-sm branch-toggle" type="button" id="branch-toggle"
+            aria-expanded="false" hidden>See all branches</button>
 
 </section>
 

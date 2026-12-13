@@ -286,7 +286,7 @@ window.matchMedia("(min-width: 801px)").addEventListener("change", event => {
             : [];
     }
 
-    /* "From ₱120" when sizes cost different amounts, otherwise just the price. */
+    /* Show the lowest price when sizes have different prices. */
     function priceLabel(item) {
 
         const sizes = sizesOf(item);
@@ -296,7 +296,7 @@ window.matchMedia("(min-width: 801px)").addEventListener("change", event => {
         const prices = sizes.map(size => Number(size.price));
         const lowest = Math.min(...prices);
 
-        return (Math.max(...prices) > lowest ? "From " : "") + formatPrice(lowest);
+        return formatPrice(lowest);
 
     }
 
@@ -484,6 +484,8 @@ window.matchMedia("(min-width: 801px)").addEventListener("change", event => {
 
     const search = $("#branch-search");
     const count = $("#branch-count");
+    const showAllButton = $("#branch-toggle");
+    const mobileLayout = window.matchMedia("(max-width: 800px)");
 
     const cities = [...new Set(BRANCHES.map(branch => branch.city))];
 
@@ -492,7 +494,7 @@ window.matchMedia("(min-width: 801px)").addEventListener("change", event => {
         ...cities.map(city => ({ id: "city:" + city, label: city }))
     ];
 
-    const state = { chip: "all", query: "" };
+    const state = { chip: "all", query: "", showAllMobile: false };
 
     const selectChip = buildChips($("#branch-chips"), chips, id => {
         state.chip = id;
@@ -550,18 +552,43 @@ window.matchMedia("(min-width: 801px)").addEventListener("change", event => {
             .map((branch, index) => ({ branch, index }))
             .filter(entry => matches(entry.branch));
 
+        const preview = mobileLayout.matches &&
+            state.chip === "all" &&
+            !state.query &&
+            !state.showAllMobile;
+        const displayed = preview
+            ? found.filter(entry => entry.branch.city === "Cebu City").slice(0, 2)
+            : found;
+
         selectChip(state.chip);
 
-        list.innerHTML = found.length
-            ? found.map(cardHtml).join("")
+        list.innerHTML = displayed.length
+            ? displayed.map(cardHtml).join("")
             : `<div class="empty">
                    <p>No branches match that search.</p>
                    <button class="btn btn-outline" type="button" data-reset>Show all branches</button>
                </div>`;
 
-        count.textContent = found.length + (found.length === 1 ? " branch found" : " branches found");
+        count.textContent = preview
+            ? "Showing " + displayed.length + " of " + found.length + " branches"
+            : found.length + (found.length === 1 ? " branch found" : " branches found");
+
+        const canToggle = preview || (mobileLayout.matches &&
+            state.chip === "all" &&
+            !state.query &&
+            state.showAllMobile);
+        showAllButton.hidden = !canToggle;
+        showAllButton.setAttribute("aria-expanded", String(state.showAllMobile));
+        showAllButton.textContent = state.showAllMobile ? "Show fewer branches" : "See all branches";
 
     }
+
+    showAllButton.addEventListener("click", () => {
+        state.showAllMobile = !state.showAllMobile;
+        render();
+    });
+
+    mobileLayout.addEventListener("change", render);
 
     search.addEventListener("input", () => {
         state.query = search.value.trim().toLowerCase();
@@ -714,41 +741,29 @@ window.matchMedia("(min-width: 801px)").addEventListener("change", event => {
 
     if (slides.length < 2) return;
 
-    const dotsWrap = document.createElement("div");
-    dotsWrap.className = "hero-dots";
-
-    const dots = slides.map((_, index) => {
-
-        const dot = document.createElement("button");
-
-        dot.type = "button";
-        dot.className = "hero-dot";
-        dot.setAttribute("aria-label", "Show photo " + (index + 1) + " of " + slides.length);
-        if (index === 0) dot.setAttribute("aria-current", "true");
-
-        dot.addEventListener("click", () => {
-            show(index);
-            start();
-        });
-
-        dotsWrap.appendChild(dot);
-
-        return dot;
-
-    });
-
-    box.appendChild(dotsWrap);
-
     let current = 0;
     let timer = null;
+    const prevButton = $("#hero-prev");
+    const nextButton = $("#hero-next");
 
     function show(index) {
         slides[current].classList.remove("is-active");
-        dots[current].removeAttribute("aria-current");
-        current = index;
+        current = (index + slides.length) % slides.length;
         slides[current].classList.add("is-active");
-        dots[current].setAttribute("aria-current", "true");
     }
+
+    function goPrevious() {
+        show(current - 1);
+        start();
+    }
+
+    function goNext() {
+        show(current + 1);
+        start();
+    }
+
+    if (prevButton) prevButton.addEventListener("click", goPrevious);
+    if (nextButton) nextButton.addEventListener("click", goNext);
 
     function stop() {
         clearInterval(timer);

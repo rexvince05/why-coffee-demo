@@ -19,7 +19,7 @@
                   Only list sizes that exist. A drink with one size is fine too.
      price        Use this INSTEAD of sizes when a drink has just one price.
                   Example:  price: 90
-                  Menu cards show "From ₱120" when sizes cost different amounts.
+                  Menu cards show the lowest price when sizes cost different amounts.
 
    HOW TO ADD A BRANCH: copy one { ... }, line and change the words.
      city        A new city makes a new filter button.
@@ -41,12 +41,12 @@
    The two photos below are placeholders; replace them with your own.
    HERO_SECONDS is how long each photo stays on screen. */
 
-const HERO_SECONDS = 5;
+const HERO_SECONDS = 4;
 
 /* The dark photo behind the top section (behind the text and the fading photos).
    Use any picture; a darker overlay is added automatically so the text stays easy
    to read. Leave "" for a plain dark brown background. */
-const HERO_BACKGROUND = "images/hero/beans.jpg";
+const HERO_BACKGROUND = "images/hero/beans.jpeg";
 
 const HERO_IMAGES = [
     {
@@ -66,94 +66,129 @@ const HERO_IMAGES = [
         alt: "Freshly brewed coffee"
     },
     {
-        src: "images/hero/beans.jpg",
-        alt: "Freshly brewed coffee"
-    },
-    {
         src: "images/hero/shop2.jpg",
         alt: "Freshly brewed coffee"
     },
+    {
+        src: "images/hero/whycoffee.jpg",
+        alt: "Freshly brewed coffee"
+    },
+    {
+        src: "images/hero/brownies.jpeg",
+        alt: "Freshly brewed coffee"
+    },
+    {
+        src: "images/hero/cookies.jpeg",
+        alt: "Freshly brewed coffee"
+    },
+    {
+        src: "images/hero/trio.jpeg",
+        alt: "Freshly brewed coffee"
+    },
+    
 
 
 ];
 
 const MENU_ITEMS = [
     {
-        name: "Espresso",
-        category: "Hot Coffee",
-        price: 90,
+        name: "Iced Spanish Latte",
+        category: "Iced Coffee",
+        sizes: [
+            { label: "Regular", volume: "12 oz", price: 120 },
+            { label: "Medium", volume: "16 oz", price: 139 },
+            { label: "Large", volume: "22 oz", price: 149 }
+        ],
         best: true,
         description: "Bold, smooth, and beautifully simple. The little cup that starts it all.",
-        image: "https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=800&q=85"
+        image: "images/menu/bestsellers/iced-spanish-latte.webp"
     },
     {
-        name: "Iced Latte",
-        category: "Iced Coffee",
+        name: "Matcha Latte",
+        category: "Non-Coffee",
         best: true,
         description: "Chilled espresso and silky milk. Your sunny-day companion.",
         sizes: [
-            { label: "Regular", volume: "12 oz", price: 140 },
-            { label: "Large", volume: "16 oz", price: 160 }
+            { label: "Regular", volume: "12 oz", price: 125 },
+            { label: "Medium", volume: "16 oz", price: 144 },
+            { label: "Large", volume: "22 oz", price: 154 }
         ],
-        image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=85"
+        image: "images/menu/bestsellers/matcha-latte.webp"
     },
     {
-        name: "Cappuccino",
-        category: "Hot Coffee",
+        name: "Ube Biscoff",
+        category: "Non-Coffee",
         best: true,
-        description: "Rich espresso under a soft cloud of steamed milk and foam.",
+        description: "Creamy ube with Biscoff crunch, a delightful sweet treat.",
         sizes: [
-            { label: "Regular", volume: "8 oz", price: 130 },
-            { label: "Large", volume: "12 oz", price: 150 }
+            { label: "Regular", volume: "12 oz", price: 130 },
+            { label: "Medium", volume: "16 oz", price: 149 },
+            { label: "Large", volume: "22 oz", price: 159 }
         ],
-        image: "https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=800&q=85"
+        image: "images/menu/bestsellers/ube-biscoff.webp"
     },
 
     /* ---- SAMPLE DRINKS: the names, sizes and prices below are made up.
             Replace them with your real menu before sharing the website. ---- */
     {
-        name: "Americano",
-        category: "Hot Coffee",
-        best: false,
+        name: "Iced Biscoff Latte",
+        category: "Iced Coffee",
+        best: true,
         description: "Espresso stretched with hot water. Clean, bright, and easy to sip.",
         sizes: [
-            { label: "Regular", volume: "8 oz", price: 110 },
-            { label: "Large", volume: "12 oz", price: 130 }
+            { label: "Regular", volume: "12 oz", price: 130 },
+            { label: "Medium", volume: "16 oz", price: 149 },
+            { label: "Large", volume: "22 oz", price: 159 }
         ],
-        image: ""
+        image: "images/menu/bestsellers/iced-biscoff-latte.webp"
     },
     {
-        name: "Spanish Latte",
-        category: "Iced Coffee",
-        best: false,
-        description: "Espresso, milk, and a gentle sweetness. Easy to love.",
+        name: "Milky Ube",
+        category: "Non-Coffee",
+        best: true,
+        description: "Creamy ube flavor with a smooth, milky sweetness, perfect for relaxing.",
         sizes: [
-            { label: "Regular", volume: "12 oz", price: 150 },
-            { label: "Large", volume: "16 oz", price: 170 }
+            { label: "Regular", volume: "12 oz", price: 129 },
+            { label: "Medium", volume: "16 oz", price: 148 },
+            { label: "Large", volume: "22 oz", price: 158 }
         ],
-        image: ""
+        image: "images/menu/bestsellers/milky-ube.webp"
     },
     {
-        name: "Cold Brew",
-        category: "Cold Brew",
-        best: false,
+        name: "Matcha Biscoff",
+        category: "Non-Coffee",
+        best: true,
         description: "Steeped slowly, served cold. Mellow and low in bitterness.",
         sizes: [
-            { label: "Regular", volume: "12 oz", price: 140 },
-            { label: "Large", volume: "16 oz", price: 160 }
+            { label: "Regular", volume: "12 oz", price: 129 },
+            { label: "Medium", volume: "16 oz", price: 148 },
+            { label: "Large", volume: "22 oz", price: 158 }
         ],
-        image: ""
+        image: "images/menu/bestsellers/matcha-biscoff.webp"
     },
     {
-        name: "Matcha Latte",
+        name: "Milky Pistachio",
         category: "Non-Coffee",
-        best: false,
-        description: "Earthy green tea whisked with milk, for a calmer kind of lift.",
+        best: true,
+        description: "Creamy pistachio flavor with a smooth, milky sweetness to indulge your senses.",
         sizes: [
-            { label: "Regular", volume: "12 oz", price: 150 },
-            { label: "Large", volume: "16 oz", price: 170 }
+            { label: "Regular", volume: "12 oz", price: 129 },
+            { label: "Medium", volume: "16 oz", price: 148 },
+            { label: "Large", volume: "22 oz", price: 158 }
         ],
-        image: ""
+        image: "images/menu/bestsellers/milky-pistachio.webp"
+    },
+    {
+        name: "MatchaBerry",
+        category: "Non-Coffee",
+        best: true,
+        description: "Creamy pistachio flavor with a smooth, milky sweetness to indulge your senses.",
+        sizes: [
+            { label: "Regular", volume: "12 oz", price: 130 },
+            { label: "Medium", volume: "16 oz", price: 149 },
+            { label: "Large", volume: "22 oz", price: 159 }
+        ],
+        image: "images/menu/bestsellers/matcha-berry.webp"
     }
 ];
 
@@ -216,6 +251,19 @@ const BRANCHES = [
         address: "Add the branch address",
         hours: "Add the opening hours",
         image: "images/branches/urgello.jpg",
+        maps: "",
+        status: "",
+        about: "",
+        landmarks: [],
+        picks: [],
+        tags: []
+    },
+    {
+        name: "Marigondon branch",
+        city: "Lapu-Lapu City",
+        address: "Add the branch address",
+        hours: "Add the opening hours",
+        image: "images/branches/Marigondon.jpg",
         maps: "",
         status: "",
         about: "",

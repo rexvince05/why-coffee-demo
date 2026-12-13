@@ -372,6 +372,19 @@ nav {
         --hero-ratio: 1 / 1;
     }
 
+    .hero-arrow {
+        width: 38px;
+        height: 38px;
+    }
+
+    .hero-arrow-prev {
+        left: 10px;
+    }
+
+    .hero-arrow-next {
+        right: 10px;
+    }
+
     .stamp {
         left: -10px;
         bottom: -24px;
@@ -497,9 +510,9 @@ section {
 
 .menu-title {
     display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    align-items: baseline;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
 }
 
 .menu-title h3 {
@@ -775,44 +788,47 @@ footer a {
     transform: scale(1);
 }
 
-.hero-dots {
+.hero-arrow {
     position: absolute;
-    left: 50%;
-    bottom: 18px;
-    z-index: 2;
-    display: flex;
-    gap: 2px;
-    padding: 2px 8px;
-    background: rgba(27, 21, 17, .38);
-    border-radius: 20px;
-    -webkit-backdrop-filter: blur(4px);
-    backdrop-filter: blur(4px);
-    transform: translateX(-50%);
-}
-
-.hero-dot {
+    top: 50%;
+    z-index: 3;
+    width: 46px;
+    height: 46px;
     display: grid;
     place-items: center;
-    width: 24px;
-    height: 24px;
     padding: 0;
-    background: none;
-    border: none;
-    cursor: pointer;
-}
-
-.hero-dot::before {
-    content: "";
-    width: 8px;
-    height: 8px;
+    color: #fff;
+    background: rgba(27, 21, 17, .18);
+    border: 1px solid rgba(255, 255, 255, .75);
     border-radius: 50%;
-    background: rgba(255, 255, 255, .55);
-    transition: .3s;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    transform: translateY(-50%);
+    transition: background .25s, border-color .25s, transform .25s;
 }
 
-.hero-dot[aria-current="true"]::before {
-    background: #fff;
-    transform: scale(1.35);
+.hero-arrow:hover,
+.hero-arrow:focus-visible {
+    background: rgba(27, 21, 17, .48);
+    border-color: #fff;
+}
+
+.hero-arrow:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+.hero-arrow:active {
+    transform: translateY(-50%) scale(.94);
+}
+
+.hero-arrow-prev {
+    left: 16px;
+}
+
+.hero-arrow-next {
+    right: 16px;
 }
 
 /* FILTERS, SEARCH AND LISTS (menu and branches) */
@@ -1015,6 +1031,11 @@ input:focus-visible {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
     gap: 24px;
+}
+
+.branch-toggle {
+    display: block;
+    margin: 24px auto 0;
 }
 
 .branch-card {
