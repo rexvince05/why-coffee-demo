@@ -2852,6 +2852,18 @@ button:focus-visible {
     }
 }
 
+/* The scrolling row of drinks can be focused so keyboard users can scroll it with the
+   arrow keys. Phones were showing the browser's blue focus box around it after tapping
+   a drink, so the box now only appears for people using a keyboard. */
+.menu-track:focus {
+    outline: none;
+}
+
+.menu-track:focus-visible {
+    outline: 2px solid var(--rust);
+    outline-offset: 4px;
+}
+
 @media(prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: .01ms !important;
