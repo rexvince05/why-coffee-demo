@@ -2603,7 +2603,7 @@ button:focus-visible {
 
 @media(max-width: 520px) {
     .menu-track .menu-card {
-        flex-basis: 100%;
+        flex-basis: 84%;
         min-width: 0;
     }
 
