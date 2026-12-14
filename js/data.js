@@ -100,20 +100,20 @@ const MENU_ITEMS = [
             { label: "Large", volume: "22 oz", price: 149 }
         ],
         best: true,
-        description: "Bold, smooth, and beautifully simple. The little cup that starts it all.",
-        image: "images/menu/bestsellers/iced-spanish-latte.webp"
+        description: "Rich espresso layered over ice with creamy milk and a hint of sweet condensed milk, finished with soft foam.",
+        image: "images/menu/bestsellers/icedspanishlatte.jpeg"
     },
     {
         name: "Matcha Latte",
         category: "Non-Coffee",
         best: true,
-        description: "Chilled espresso and silky milk. Your sunny-day companion.",
+        description: "Smooth, earthy matcha whisked into cold, creamy milk over ice for a balanced, refreshing sip.",
         sizes: [
             { label: "Regular", volume: "12 oz", price: 125 },
             { label: "Medium", volume: "16 oz", price: 144 },
             { label: "Large", volume: "22 oz", price: 154 }
         ],
-        image: "images/menu/bestsellers/matcha-latte.webp"
+        image: "images/menu/bestsellers/matchalatte.jpeg"
     },
     {
         name: "Ube Biscoff",
@@ -125,7 +125,7 @@ const MENU_ITEMS = [
             { label: "Medium", volume: "16 oz", price: 149 },
             { label: "Large", volume: "22 oz", price: 159 }
         ],
-        image: "images/menu/bestsellers/ube-biscoff.webp"
+        image: "images/menu/bestsellers/ubebiscoff.jpeg"
     },
 
     /* ---- SAMPLE DRINKS: the names, sizes and prices below are made up.
@@ -134,13 +134,13 @@ const MENU_ITEMS = [
         name: "Iced Biscoff Latte",
         category: "Iced Coffee",
         best: true,
-        description: "Espresso stretched with hot water. Clean, bright, and easy to sip.",
+        description: "Bold espresso swirled with creamy milk and rich caramelized Biscoff spread over ice, topped with light foam and crushed Biscoff biscuits.",
         sizes: [
             { label: "Regular", volume: "12 oz", price: 130 },
             { label: "Medium", volume: "16 oz", price: 149 },
             { label: "Large", volume: "22 oz", price: 159 }
         ],
-        image: "images/menu/bestsellers/iced-biscoff-latte.webp"
+        image: "images/menu/bestsellers/icedbiscofflatte.jpeg"
     },
     {
         name: "Milky Ube",
@@ -152,19 +152,19 @@ const MENU_ITEMS = [
             { label: "Medium", volume: "16 oz", price: 148 },
             { label: "Large", volume: "22 oz", price: 158 }
         ],
-        image: "images/menu/bestsellers/milky-ube.webp"
+        image: "images/menu/bestsellers/milkyube.jpeg"
     },
     {
         name: "Matcha Biscoff",
         category: "Non-Coffee",
         best: true,
-        description: "Steeped slowly, served cold. Mellow and low in bitterness.",
+        description: "Bold espresso swirled with creamy milk and rich caramelized Biscoff spread over ice, topped with light foam and crushed Biscoff biscuits.",
         sizes: [
             { label: "Regular", volume: "12 oz", price: 129 },
             { label: "Medium", volume: "16 oz", price: 148 },
             { label: "Large", volume: "22 oz", price: 158 }
         ],
-        image: "images/menu/bestsellers/matcha-biscoff.webp"
+        image: "images/menu/bestsellers/matchabiscoff.jpeg"
     },
     {
         name: "Milky Pistachio",
@@ -176,28 +176,28 @@ const MENU_ITEMS = [
             { label: "Medium", volume: "16 oz", price: 148 },
             { label: "Large", volume: "22 oz", price: 158 }
         ],
-        image: "images/menu/bestsellers/milky-pistachio.webp"
+        image: "images/menu/bestsellers/milkypistachio.jpeg"
     },
     {
         name: "MatchaBerry",
         category: "Non-Coffee",
         best: true,
-        description: "Creamy pistachio flavor with a smooth, milky sweetness to indulge your senses.",
+        description: "Earthy matcha layered over sweet, fruity strawberry milk and ice, topped with light, airy foam.",
         sizes: [
             { label: "Regular", volume: "12 oz", price: 130 },
             { label: "Medium", volume: "16 oz", price: 149 },
             { label: "Large", volume: "22 oz", price: 159 }
         ],
-        image: "images/menu/bestsellers/matcha-berry.webp"
+        image: "images/menu/bestsellers/matchaberry.jpeg"
     }
 ];
 
 const BRANCHES = [
     {
-        name: "Bulacao branch",
+        name: "Bulacao",
         city: "Cebu City",
-        address: "Add the branch address",
-        hours: "Add the opening hours",
+        address: "Bulacao, Pardo in Cebu City, right across from the UC Pardo campus",
+        hours: "Open 24/7",
         image: "images/branches/bulacao.png",
         maps: "https://maps.app.goo.gl/shLuanSR2Skt9b7C9",
         status: "",
@@ -207,10 +207,10 @@ const BRANCHES = [
         tags: []
     },
     {
-        name: "Escario branch",
+        name: "Escario",
         city: "Cebu City",
-        address: "Add the branch address",
-        hours: "Add the opening hours",
+        address: "Escario Central Mall on N. Escario Street in Kamputhaw, Cebu City",
+        hours: "Daily from 10:00 AM to 2:00 AM",
         image: "images/branches/escario.jpg",
         maps: "https://maps.app.goo.gl/EQFmLH3zgQqTyzc9A",
         status: "",
@@ -220,10 +220,10 @@ const BRANCHES = [
         tags: []
     },
     {
-        name: "Marina Mall branch",
+        name: "Marina Mall",
         city: "Lapu-Lapu City",
-        address: "Add the branch address",
-        hours: "Add the opening hours",
+        address: "M.L. Quezon National Highway in Pusok, Lapu-Lapu City, next to Zubuchon",
+        hours: "Open 24/7",
         image: "images/branches/marina-mall.jpg",
         maps: "https://maps.app.goo.gl/wWbyZBHf6HRC1tVR6",
         status: "",
@@ -233,10 +233,10 @@ const BRANCHES = [
         tags: []
     },
     {
-        name: "Mactan Newtown branch",
+        name: "Mactan Newtown",
         city: "Lapu-Lapu City",
-        address: "Add the branch address",
-        hours: "Add the opening hours",
+        address: "Ground floor of Mactan Alfresco, Lapu-Lapu City",
+        hours: "Open 24/7",
         image: "images/branches/mactan.jpg",
         maps: "https://maps.app.goo.gl/CV8dc2xcG6Vu218n6",
         status: "",
@@ -246,10 +246,10 @@ const BRANCHES = [
         tags: []
     },
     {
-        name: "Urgello branch",
+        name: "Urgello",
         city: "Cebu City",
-        address: "Add the branch address",
-        hours: "Add the opening hours",
+        address: " Aznar Street in Sambag 2, Urgello, Cebu City (close to Southwestern University)",
+        hours: "Daily from 8:00 AM to 2:00 AM",
         image: "images/branches/urgello.jpg",
         maps: "",
         status: "",
@@ -259,10 +259,10 @@ const BRANCHES = [
         tags: []
     },
     {
-        name: "Marigondon branch",
+        name: "Marigondon",
         city: "Lapu-Lapu City",
-        address: "Add the branch address",
-        hours: "Add the opening hours",
+        address: "Marigondon area in Lapu-Lapu City",
+        hours: "Open 24/7",
         image: "images/branches/Marigondon.jpg",
         maps: "",
         status: "",

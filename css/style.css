@@ -292,6 +292,11 @@ nav {
     margin-top: 12px;
 }
 
+.text-link.ask-directly {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
 /* HERO IMAGE */
 
 .hero-art {
@@ -945,6 +950,9 @@ input:focus-visible {
 }
 
 .car-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     width: 40px;
     height: 40px;
     border: 1px solid var(--ink);
@@ -1061,6 +1069,8 @@ input:focus-visible {
 }
 
 .branch-photo .cover {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -1573,6 +1583,7 @@ summary:focus-visible {
 }
 
 .bd-photo {
+    position: relative;
     display: grid;
     place-items: center;
     aspect-ratio: 4 / 3;
@@ -1581,6 +1592,8 @@ summary:focus-visible {
 }
 
 .bd-photo .cover {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -2537,6 +2550,14 @@ button:focus-visible {
 }
 
 @media(max-width: 800px) {
+    .badge-best {
+        left: 8px;
+        bottom: 8px;
+        padding: 5px 7px;
+        font-size: 8px;
+        letter-spacing: .08em;
+    }
+
     .menu-toggle {
         display: block;
     }
@@ -2598,6 +2619,11 @@ button:focus-visible {
 
     .branch-list {
         grid-template-columns: 1fr;
+    }
+
+    .branch-photo {
+        height: auto;
+        aspect-ratio: 4 / 3;
     }
 
     .branch-foot {
