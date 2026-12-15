@@ -899,6 +899,7 @@ footer a {
     gap: 8px;
     color: var(--muted);
     border-bottom: 1px solid var(--ink);
+    transition: border-color .25s, box-shadow .25s;
 }
 
 .search svg {
@@ -909,18 +910,38 @@ footer a {
     width: 100%;
     padding: 12px 0;
     border: none;
+    border-radius: 0;
     background: transparent;
     color: var(--ink);
     font: 14px 'DM Sans', sans-serif;
+    -webkit-appearance: none;
+    appearance: none;
 }
 
 .search input::placeholder {
     color: var(--muted);
 }
 
+/* iPhones and iPads zoom the whole page when you tap a text box whose text is smaller
+   than 16px, so on phones and touch screens these boxes use 16px text. */
+@media(max-width: 800px), (pointer: coarse) {
+    .search input,
+    .field input,
+    .field select,
+    .field textarea {
+        font-size: 16px;
+    }
+}
+
+/* No boxed outline when a text box is tapped. The search boxes show that they are
+   active with a thicker rust underline instead. */
 input:focus-visible {
-    outline: 2px solid var(--rust);
-    outline-offset: 4px;
+    outline: none;
+}
+
+.search:focus-within {
+    border-bottom-color: var(--rust);
+    box-shadow: 0 1px 0 var(--rust);
 }
 
 .list-meta {
